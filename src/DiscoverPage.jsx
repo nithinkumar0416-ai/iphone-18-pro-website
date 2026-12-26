@@ -18,6 +18,7 @@ import {
   engineeringCallouts,
   featureSections,
   models,
+  productReference,
   technicalSpecs,
 } from './productData'
 import './Discover.css'
@@ -26,7 +27,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const buyIphone = () => {
   window.open(
-    'https://www.apple.com/in/shop/buy-iphone/iphone-18-pro?utm_source=chatgpt.com',
+    'https://www.apple.com/in/shop/buy-iphone/iphone-18-pro',
     '_blank',
     'noopener,noreferrer',
   )
@@ -51,6 +52,7 @@ function PhoneVisual({ model, colour, compact = false }) {
   return (
     <div
       className={`phone-visual ${compact ? 'phone-visual--compact' : ''}`}
+      role="img"
       aria-label={`${model.name} in ${colour.name}`}
     >
       <div className="phone-side phone-side--left" />
@@ -278,6 +280,7 @@ export default function DiscoverPage() {
 
   return (
     <main className="discover" ref={pageRef}>
+      <a className="skip-link" href="#overview">Skip to main content</a>
       <div className="discover-transition" ref={introRef} aria-hidden="true" />
 
       <nav className="discover-nav" aria-label="Discover iPhone 18 Pro">
@@ -305,6 +308,7 @@ export default function DiscoverPage() {
             Engineering
           </button>
         </div>
+        <Link className="discover-guides-link" to="/guides">Guides</Link>
         <button className="discover-buy" type="button" onClick={handleBuyIphone}>Buy</button>
       </nav>
 
@@ -312,6 +316,9 @@ export default function DiscoverPage() {
         <div className="discover-hero-copy discover-reveal">
           <p>iPhone 18 Pro</p>
           <h1>Pro further.</h1>
+          <span className="discover-credibility">
+            Independent guide · Illustrative visuals · Specifications linked to Apple
+          </span>
         </div>
         <div className="discover-hero-device discover-reveal">
           <PhoneVisual model={model} colour={colour} />
@@ -351,11 +358,13 @@ export default function DiscoverPage() {
       <section className="film-section" aria-label="iPhone 18 Pro film">
         <video
           src="/videos/iphone-18-pro.mp4"
-          autoPlay
           muted
+          controls
           loop
           playsInline
+          preload="none"
           poster="/Gemini_Generated_Image_19cb62f9881e8c0c.png"
+          aria-label="Product film; use the video controls to play"
         />
         <div className="film-caption discover-reveal">
           <p>See it in motion</p>
@@ -395,12 +404,13 @@ export default function DiscoverPage() {
               <video
                 className="engineering-video"
                 src="/20261224_181714_UTC_0.mp4"
-                autoPlay={!reduceMotion}
                 muted
+                controls
                 playsInline
                 loop
-                preload="metadata"
-                aria-label="Cinematic exploded-view iPhone animation"
+                preload="none"
+                poster="/Gemini_Generated_Image_19cb62f9881e8c0c.png"
+                aria-label="Engineering animation; use the video controls to play"
                 onTimeUpdate={handleEngineeringTimeUpdate}
               />
             </div>
@@ -557,7 +567,13 @@ export default function DiscoverPage() {
 
       <footer className="discover-footer">
         <span>iPhone 18 Pro</span>
-        <span>Official specifications reference</span>
+        <span>
+          Independent guide · Specs checked {productReference.checkedLabel}
+        </span>
+        <a href={productReference.url} target="_blank" rel="noopener noreferrer">
+          Official specification source
+        </a>
+        <Link to="/guides">Buying, accessibility and repair guides</Link>
         <Link to="/">Back to overview</Link>
       </footer>
     </main>

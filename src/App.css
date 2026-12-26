@@ -59,7 +59,7 @@
   letter-spacing: 1.4px;
 }
 
-.nav-actions button {
+.nav-actions > a[aria-label="View product"] {
   display: grid;
   width: 42px;
   height: 42px;
@@ -241,6 +241,90 @@
   letter-spacing: 2px;
 }
 
+.experience--static {
+  height: auto;
+  min-height: 100vh;
+  overflow: visible;
+  padding: 0 clamp(20px, 7vw, 100px) 48px;
+}
+
+.experience--static .nav--static {
+  position: static;
+  width: auto;
+  padding: 24px 0;
+}
+
+.experience--static .nav-actions {
+  gap: 22px;
+}
+
+.static-hero {
+  display: grid;
+  min-height: min(72vh, 760px);
+  grid-template-columns: minmax(220px, 0.8fr) minmax(300px, 1fr);
+  align-items: center;
+  gap: clamp(30px, 7vw, 100px);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.static-hero img {
+  display: block;
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+}
+
+.static-hero h1 {
+  margin: 14px 0;
+  font-size: clamp(58px, 9vw, 112px);
+  line-height: 0.9;
+  letter-spacing: -0.08em;
+}
+
+.static-hero p:not(.hero-kicker),
+.static-stories p {
+  max-width: 520px;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.7;
+}
+
+.static-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  color: white;
+  text-decoration: none;
+}
+
+.static-stories {
+  display: grid;
+  max-width: 1200px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin: 0 auto;
+  padding-top: 48px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.static-stories article {
+  padding: 16px 0;
+}
+
+.static-stories h2 {
+  max-width: 420px;
+  font-size: clamp(30px, 4vw, 48px);
+  letter-spacing: -0.05em;
+}
+
+.static-stories > .static-cta {
+  justify-self: start;
+}
+
 @media (max-width: 700px) {
   .nav {
     padding: 18px 20px;
@@ -277,5 +361,36 @@
 
   .cta-copy h2 {
     font-size: clamp(42px, 13vw, 68px);
+  }
+
+  .experience--static {
+    padding: 0 20px 32px;
+  }
+
+  .experience--static .nav--static {
+    padding: 18px 0;
+  }
+
+  .experience--static .nav-actions {
+    gap: 12px;
+    font-size: 10px;
+  }
+
+  .static-hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 24px 0 54px;
+  }
+
+  .static-hero img {
+    width: min(100%, 420px);
+    max-height: 42vh;
+    justify-self: center;
+  }
+
+  .static-stories {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 }

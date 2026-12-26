@@ -1,16 +1,32 @@
-# React + Vite
+# iPhone 18 Pro Independent Guide
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+An independent product showcase and community guide for comparing phone features, accessibility needs, and repair and recycling options. This project is not an official Apple website. Product visuals are illustrative; verify product details using the linked official sources.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+The site includes:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `/` - product reveal
+- `/discover` - product details and configuration preview
+- `/guides` - buying, accessibility, repair, privacy, and recycling guidance
 
-## Expanding the Oxlint configuration
+## Verify and deploy
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```sh
+npm run lint
+npm run build
+firebase deploy --only hosting
+```
+
+Firebase Hosting serves the production build from `dist`. The project uses a single-page-app rewrite so routes such as `/discover` and `/guides` work when opened directly.
+
+## Sources and privacy
+
+Official product and support references are linked from the guide. Their last-checked date is recorded in `src/productData.js`; recheck those pages before relying on product details because they can change.
+
+The site does not require an account. Optional feedback is submitted directly to Google Forms and is not stored by this website. Do not include personal or sensitive information in feedback.

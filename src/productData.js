@@ -1,3 +1,9 @@
+export const productReference = {
+  url: 'https://www.apple.com/in/iphone-18-pro/specs/',
+  checkedOn: '2026-12-26',
+  checkedLabel: '26 December 2026',
+}
+
 export const colours = [
   { name: 'Burgundy', hex: '#5b1832', finish: 'Deep burgundy' },
   { name: 'Glacier', hex: '#d9e3e7', finish: 'Pearlescent glacier' },
