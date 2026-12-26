@@ -1,0 +1,44 @@
+:root {
+  font-family: Inter, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  color: rgba(255, 255, 255, 0.92);
+  background: #050505;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #050505;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #050505;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.discover-loading {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.6);
+  background: #050505;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
